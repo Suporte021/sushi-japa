@@ -2,7 +2,7 @@
 
 Site do Sushi Japa, em Irecê-BA. É uma página só, feita com HTML, CSS e JavaScript.
 
-O endereço atual no Render é: https://sushi-japa.onrender.com
+O endereço atual no Render é: https://sushi-japa-site.onrender.com
 
 ## Como ver o site no seu computador
 
@@ -76,7 +76,7 @@ Como a página é só arquivo pronto, ela pode ir para um **Static Site**. Esse 
    - o botão de delivery
    - o WhatsApp
    - o link Como chegar
-10. No `index.html`, atualize as tags `og:url` e `og:image` com o endereço novo. Sem isso, a prévia do WhatsApp ainda aponta para o link antigo.
+10. As tags `og:url` e `og:image` já apontam para `https://sushi-japa-site.onrender.com`. Se o endereço mudar de novo, atualize essas tags.
 11. Troque o link antigo no Instagram, no WhatsApp e no Google.
 12. Só depois que o site novo estiver certo, vá no serviço antigo (**Web Service**) → **Settings** → **Suspend**.
 13. Apague o serviço antigo só quando tiver certeza. Essa exclusão não pode ser desfeita.
