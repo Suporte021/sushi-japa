@@ -15,44 +15,73 @@
   const upd = () => { bar.classList.toggle('scrolled', scrollY > 40); if (!reduce) par.forEach(p => p.style.transform = `translate3d(0,${scrollY * p.dataset.par}px,0)`); t = false; };
   addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
 
-  // carrossel simples: deslize, botões e avanço automático com pausa
+  // carrosséis: um card por vez, sem clonar fotos e sem salto no fim
   const cardStep = c => {
-    const card = c.querySelector(':scope > *');
-    const gap = parseFloat(getComputedStyle(c).columnGap || getComputedStyle(c).gap) || 16;
-    return (card ? card.getBoundingClientRect().width : 280) + gap;
+    const card = c.querySelector('.card');
+    if (!card) return c.clientWidth * 0.8;
+    const styles = getComputedStyle(c);
+    return card.getBoundingClientRect().width + parseFloat(styles.columnGap || styles.gap || 0);
   };
-  const maxScroll = c => Math.max(0, c.scrollWidth - c.clientWidth - 2);
+  const maxScroll = c => Math.max(0, c.scrollWidth - c.clientWidth);
   const go = (c, dir) => {
     const max = maxScroll(c);
     const next = Math.min(max, Math.max(0, c.scrollLeft + dir * cardStep(c)));
     c.scrollTo({ left: next, behavior: reduce ? 'auto' : 'smooth' });
   };
 
-  $('.arrows').forEach(a => {
-    const c = document.getElementById(a.dataset.for), [p, n] = $('button', a);
-    if (!c) return;
-    p.onclick = () => { c.dispatchEvent(new Event('carousel-interact')); go(c, -1); };
-    n.onclick = () => { c.dispatchEvent(new Event('carousel-interact')); go(c, 1); };
+  $('.arrows').forEach(box => {
+    const car = document.getElementById(box.dataset.for);
+    const [prev, next] = $('button', box);
+    prev.onclick = () => go(car, -1);
+    next.onclick = () => go(car, 1);
   });
 
-  $('.car').forEach(c => {
-    let paused = false, visible = false, resumeTimer = 0;
-    const pause = () => { paused = true; clearTimeout(resumeTimer); };
-    const resumeLater = () => { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; }, 4000); };
-    c.addEventListener('carousel-interact', () => { pause(); resumeLater(); });
-    ['pointerdown', 'touchstart', 'wheel', 'focusin'].forEach(ev => c.addEventListener(ev, pause, { passive: true }));
-    ['pointerup', 'touchend', 'mouseleave', 'focusout'].forEach(ev => c.addEventListener(ev, resumeLater, { passive: true }));
-    c.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); pause(); go(c, 1); resumeLater(); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); pause(); go(c, -1); resumeLater(); }
-    });
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(c);
-    else visible = true;
-    if (!reduce) setInterval(() => {
+  $('.car').forEach(car => {
+    if (reduce) return;
+    let paused = false;
+    let resumeTimer = 0;
+    let visible = false;
+    const pause = (ms = 8000) => {
+      paused = true;
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => { paused = false; }, ms);
+    };
+    const hold = () => { paused = true; clearTimeout(resumeTimer); };
+    const release = () => pause(8000);
+
+    car.addEventListener('pointerdown', hold, { passive: true });
+    car.addEventListener('pointerup', release, { passive: true });
+    car.addEventListener('pointercancel', release, { passive: true });
+    car.addEventListener('touchstart', hold, { passive: true });
+    car.addEventListener('touchend', release, { passive: true });
+    car.addEventListener('wheel', () => pause(8000), { passive: true });
+    car.addEventListener('mouseenter', hold);
+    car.addEventListener('mouseleave', release);
+    car.addEventListener('focusin', hold);
+    car.addEventListener('focusout', release);
+    const arrows = document.querySelector(`.arrows[data-for="${car.id}"]`);
+    if (arrows) {
+      arrows.addEventListener('pointerdown', () => pause(8000));
+      arrows.addEventListener('focusin', hold);
+      arrows.addEventListener('focusout', release);
+    }
+
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(car);
+
+    setInterval(() => {
       if (paused || !visible) return;
-      if (c.scrollLeft >= maxScroll(c) - 2) return;
-      go(c, 1);
-    }, 4200);
+      if (car.scrollLeft >= maxScroll(car) - 4) {
+        car.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        go(car, 1);
+      }
+    }, 3200);
+  });
+
+  // galeria filtrável
+  $('.chips button').forEach(b => b.onclick = () => {
+    $('.chips button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $('.gal-grid>div').forEach(d => d.classList.toggle('hide', b.dataset.f !== 'all' && d.dataset.c !== b.dataset.f));
   });
 
   document.getElementById('ano').textContent = new Date().getFullYear();
