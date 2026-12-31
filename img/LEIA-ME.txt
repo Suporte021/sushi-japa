@@ -14,6 +14,8 @@ Fotos que aparecem na página
 - img/cozinha-*.webp         cards da seção Cozinha
 - img/destaque-*.webp        cards da seção Destaques
 - img/galeria-*.webp         fotos da Galeria
+  As fotos novas do cardápio também estão com esse prefixo.
+  Os botões Tudo / Pratos / Ambiente / Bebidas filtram a galeria.
 
 Jeito mais fácil de trocar
 --------------------------

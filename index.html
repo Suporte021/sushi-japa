@@ -111,15 +111,27 @@
 </section>
 
 <section class="wrap" id="galeria">
-  <div class="head"><div><span class="kanji">写真</span><h2>Galeria</h2></div></div>
-  <!-- Galeria: cada foto aparece só uma vez na página. Troque o arquivo mantendo o mesmo nome. -->
+  <div class="head"><div><span class="kanji">写真</span><h2>Galeria</h2></div>
+    <div class="chips" role="group" aria-label="Filtrar galeria"><button type="button" aria-pressed="true" data-f="all">Tudo</button><button type="button" aria-pressed="false" data-f="p">Pratos</button><button type="button" aria-pressed="false" data-f="a">Ambiente</button><button type="button" aria-pressed="false" data-f="d">Bebidas</button></div></div>
+  <!-- Galeria: cada foto aparece só uma vez na página. Para trocar, substitua o arquivo em img/ com o mesmo nome. -->
   <div class="gal-grid">
-    <div class="zoom"><img src="img/galeria-tartare.webp" alt="Tartare de salmão" width="1000" height="667" loading="lazy" decoding="async"></div>
-    <div class="zoom"><img src="img/galeria-pastel.webp" alt="Pastelzinho do Sushi Japa" width="1000" height="1500" loading="lazy" decoding="async"></div>
-    <div class="zoom"><img src="img/galeria-chapa.webp" alt="Camarão na chapa com legumes" width="1000" height="667" loading="lazy" decoding="async"></div>
-    <div class="zoom"><img src="img/galeria-rolls.webp" alt="Sequência de rolls especiais" width="1000" height="667" loading="lazy" decoding="async"></div>
-    <div class="zoom"><img src="img/galeria-drink.webp" alt="Drink azul da casa" width="1000" height="1500" loading="lazy" decoding="async"></div>
-    <div class="zoom"><img src="img/galeria-frango.webp" alt="Frango empanado com molho" width="1000" height="667" loading="lazy" decoding="async"></div>
+    <div class="zoom" data-c="p"><div class="ph gal" style="--ar:1.499"><img src="img/galeria-tartare.webp" alt="Tartare de salmão" width="1000" height="667" loading="lazy" decoding="async"><span>Tartare</span></div></div>
+    <div class="zoom" data-c="p"><div class="ph gal" style="--ar:0.667"><img src="img/galeria-pastel.webp" alt="Pastelzinho do Sushi Japa" width="1000" height="1500" loading="lazy" decoding="async"><span>Pastel</span></div></div>
+    <div class="zoom" data-c="p"><div class="ph gal" style="--ar:1.499"><img src="img/galeria-chapa.webp" alt="Camarão na chapa com legumes" width="1000" height="667" loading="lazy" decoding="async"><span>Camarão na chapa</span></div></div>
+    <div class="zoom" data-c="p"><div class="ph gal" style="--ar:1.499"><img src="img/galeria-rolls.webp" alt="Sequência de rolls especiais" width="1000" height="667" loading="lazy" decoding="async"><span>Rolls</span></div></div>
+    <div class="zoom" data-c="d"><div class="ph gal" style="--ar:0.667"><img src="img/galeria-drink.webp" alt="Drink azul da casa" width="1000" height="1500" loading="lazy" decoding="async"><span>Drink da casa</span></div></div>
+    <div class="zoom" data-c="p"><div class="ph gal" style="--ar:1.499"><img src="img/galeria-frango.webp" alt="Frango empanado com molho" width="1000" height="667" loading="lazy" decoding="async"><span>Frango</span></div></div>
+    <div class="zoom" data-c="p"><div class="ph gal" style="--ar:1.164"><img src="img/galeria-carpaccio.webp" alt="Carpaccio de salmão" width="1200" height="1031" loading="lazy" decoding="async"><span>Carpaccio</span></div></div>
+    <div class="zoom" data-c="p"><div class="ph gal" style="--ar:0.563"><img src="img/galeria-combinado-especial.webp" alt="Combinado especial" width="1200" height="2133" loading="lazy" decoding="async"><span>Combinado especial</span></div></div>
+    <div class="zoom" data-c="p"><div class="ph gal" style="--ar:1.034"><img src="img/galeria-big-hot.webp" alt="Big hot de salmão" width="1200" height="1160" loading="lazy" decoding="async"><span>Big hot</span></div></div>
+    <div class="zoom" data-c="p"><div class="ph gal" style="--ar:1.044"><img src="img/galeria-temaki-especial.webp" alt="Temaki especial" width="1200" height="1149" loading="lazy" decoding="async"><span>Temaki especial</span></div></div>
+    <div class="zoom" data-c="p"><div class="ph gal" style="--ar:2.294"><img src="img/galeria-california.webp" alt="Uramaki california" width="1200" height="523" loading="lazy" decoding="async"><span>California</span></div></div>
+    <div class="zoom" data-c="p"><div class="ph gal" style="--ar:1.129"><img src="img/galeria-gunkan.webp" alt="Gunkan de salmão" width="753" height="667" loading="lazy" decoding="async"><span>Gunkan</span></div></div>
+    <div class="zoom" data-c="p"><div class="ph gal" style="--ar:1.0"><img src="img/galeria-especial-japa.webp" alt="Barca especial Japa" width="500" height="500" loading="lazy" decoding="async"><span>Especial Japa</span></div></div>
+    <div class="zoom" data-c="p"><div class="ph gal" style="--ar:1.0"><img src="img/galeria-yakisoba-camarao.webp" alt="Yakisoba de camarão" width="500" height="500" loading="lazy" decoding="async"><span>Yakisoba</span></div></div>
+    <div class="zoom" data-c="p"><div class="ph gal" style="--ar:1.0"><img src="img/galeria-combinado-sushi.webp" alt="Combinado de sushi" width="500" height="500" loading="lazy" decoding="async"><span>Combinado</span></div></div>
+    <div class="zoom" data-c="p"><div class="ph gal" style="--ar:1.0"><img src="img/galeria-sunomono.webp" alt="Sunomono" width="500" height="500" loading="lazy" decoding="async"><span>Sunomono</span></div></div>
+    <div class="zoom" data-c="d"><div class="ph gal" style="--ar:0.667"><img src="img/galeria-vaz.webp" alt="Vinho Vaz Chardonnay" width="1000" height="1500" loading="lazy" decoding="async"><span>Vaz Chardonnay</span></div></div>
   </div>
 </section>
 
