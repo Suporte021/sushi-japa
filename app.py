@@ -1,6 +1,9 @@
 from flask import Flask, send_from_directory
 import os
 
+# Este servidor só entrega os arquivos do site (HTML, CSS, JS e imagens).
+# O mesmo conteúdo também pode ser publicado como Render Static Site.
+# Nesse caso, o Publish Directory deve ser "." e este arquivo pode ficar no repositório.
 app = Flask(__name__)
 
 @app.route('/')

@@ -1,0 +1,35 @@
+Como trocar as fotos do site
+=============================
+
+O site usa só os arquivos desta pasta img/ (e os de img/acervo/, se você quiser).
+Os nomes não têm espaço. Prefira WebP, com cerca de 1200 pixels de largura.
+
+Fotos que aparecem na página
+----------------------------
+- img/logo.webp              logo do topo, do rodapé e do selo
+- img/favicon.png            ícone da aba do navegador
+- img/og-sushi-japa.jpg      imagem da prévia no WhatsApp
+- img/sobre-salmao.webp      foto da seção Sobre
+- img/donos.webp             foto dos donos
+- img/cozinha-*.webp         cards da seção Cozinha
+- img/destaque-*.webp        cards da seção Destaques
+- img/galeria-*.webp         fotos da Galeria
+
+Jeito mais fácil de trocar
+--------------------------
+1. Escolha a foto nova.
+2. Converta para WebP (pode usar https://squoosh.app).
+3. Salve com o MESMO nome do arquivo que você quer substituir.
+   Exemplo: para trocar o sashimi, o arquivo novo precisa se chamar
+   img/cozinha-sashimi.webp
+4. Envie a alteração para o GitHub. O site no Render atualiza sozinho.
+
+Outras fotos prontas
+--------------------
+A pasta img/acervo/ tem outras fotos do restaurante, já leves.
+Você pode copiar uma delas por cima de um arquivo da lista acima,
+renomeando para o nome certo.
+
+Não use a mesma foto em dois lugares da página.
+Não volte a colocar arquivos pesados com espaço no nome, como
+"JAPASUSHI (1).jpg.jpeg".

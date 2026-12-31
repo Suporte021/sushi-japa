@@ -14,28 +14,46 @@
   const par = $('[data-par]'); let t = false;
   const upd = () => { bar.classList.toggle('scrolled', scrollY > 40); if (!reduce) par.forEach(p => p.style.transform = `translate3d(0,${scrollY * p.dataset.par}px,0)`); t = false; };
   addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
-  // carrosséis
-  // carrossel infinito: duplica os cards e volta ao início sem salto visível
-  const loops = $('.car.sq');
-  loops.forEach(c => { [...c.children].forEach(n => { const k = n.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.classList.add('on'); c.appendChild(k); }); });
-  const half = c => { const n = c.children.length / 2; return c.children[n].offsetLeft - c.children[0].offsetLeft; };
-  const jump = (c, d) => { c.style.scrollSnapType = 'none'; c.scrollLeft += d; c.style.scrollSnapType = ''; };
-  const norm = c => { const w = half(c); if (c.scrollLeft >= w) jump(c, -w); else if (c.scrollLeft <= 0) jump(c, w); };
-  const step = (c, d) => { norm(c); const k = [...c.children], pos = x => x.offsetLeft - k[0].offsetLeft;
-    const t = d > 0 ? k.find(x => pos(x) > c.scrollLeft + 2) : [...k].reverse().find(x => pos(x) < c.scrollLeft - 2);
-    if (t) c.scrollTo({ left: pos(t), behavior: 'smooth' }); };
-  $('.arrows').forEach(a => { const c = document.getElementById(a.dataset.for), [p, n] = $('button', a);
-    p.onclick = () => step(c, -1);
-    n.onclick = () => step(c, 1); });
-  $('.car').forEach(c => { if (reduce) return; let hold = false, vis = false;
-    ['mouseenter','focusin','touchstart','pointerdown'].forEach(e => c.addEventListener(e, () => hold = true, { passive: true }));
-    ['mouseleave','focusout','touchend'].forEach(e => c.addEventListener(e, () => setTimeout(() => hold = false, 2500)));
-    new IntersectionObserver(es => vis = es[0].isIntersecting).observe(c);
-    setInterval(() => { if (hold || !vis) return; step(c, 1); }, 3200); });
-  loops.forEach(c => { let t; c.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { const w = half(c); if (c.scrollLeft >= w) jump(c, -w); }, 120); }, { passive: true }); });
-  // galeria filtrável
-  $('.chips button').forEach(b => b.onclick = () => {
-    $('.chips button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    $('.gal-grid>div').forEach(d => d.classList.toggle('hide', b.dataset.f !== 'all' && d.dataset.c !== b.dataset.f)); });
+
+  // carrossel simples: deslize, botões e avanço automático com pausa
+  const cardStep = c => {
+    const card = c.querySelector(':scope > *');
+    const gap = parseFloat(getComputedStyle(c).columnGap || getComputedStyle(c).gap) || 16;
+    return (card ? card.getBoundingClientRect().width : 280) + gap;
+  };
+  const maxScroll = c => Math.max(0, c.scrollWidth - c.clientWidth - 2);
+  const go = (c, dir) => {
+    const max = maxScroll(c);
+    const next = Math.min(max, Math.max(0, c.scrollLeft + dir * cardStep(c)));
+    c.scrollTo({ left: next, behavior: reduce ? 'auto' : 'smooth' });
+  };
+
+  $('.arrows').forEach(a => {
+    const c = document.getElementById(a.dataset.for), [p, n] = $('button', a);
+    if (!c) return;
+    p.onclick = () => { c.dispatchEvent(new Event('carousel-interact')); go(c, -1); };
+    n.onclick = () => { c.dispatchEvent(new Event('carousel-interact')); go(c, 1); };
+  });
+
+  $('.car').forEach(c => {
+    let paused = false, visible = false, resumeTimer = 0;
+    const pause = () => { paused = true; clearTimeout(resumeTimer); };
+    const resumeLater = () => { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; }, 4000); };
+    c.addEventListener('carousel-interact', () => { pause(); resumeLater(); });
+    ['pointerdown', 'touchstart', 'wheel', 'focusin'].forEach(ev => c.addEventListener(ev, pause, { passive: true }));
+    ['pointerup', 'touchend', 'mouseleave', 'focusout'].forEach(ev => c.addEventListener(ev, resumeLater, { passive: true }));
+    c.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); pause(); go(c, 1); resumeLater(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); pause(); go(c, -1); resumeLater(); }
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(c);
+    else visible = true;
+    if (!reduce) setInterval(() => {
+      if (paused || !visible) return;
+      if (c.scrollLeft >= maxScroll(c) - 2) return;
+      go(c, 1);
+    }, 4200);
+  });
+
   document.getElementById('ano').textContent = new Date().getFullYear();
 })();
