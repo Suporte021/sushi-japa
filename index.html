@@ -5,10 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sushi Japa — Culinária japonesa em Irecê</title>
 <meta name="description" content="Sushi Japa: culinária japonesa em Irecê, Bahia. Conheça a cozinha, o ambiente e peça pelo delivery.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Sushi Japa — Culinária japonesa em Irecê">
+<meta property="og:description" content="Conheça o Sushi Japa em Irecê. Aberto todos os dias para almoço e jantar. Peça pelo delivery.">
+<meta property="og:url" content="https://sushi-japa.onrender.com/">
+<meta property="og:image" content="https://sushi-japa.onrender.com/img/og-sushi-japa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Combinado de sushi do Sushi Japa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sushi Japa — Culinária japonesa em Irecê">
+<meta name="twitter:description" content="Conheça o Sushi Japa em Irecê. Aberto todos os dias para almoço e jantar. Peça pelo delivery.">
+<meta name="twitter:image" content="https://sushi-japa.onrender.com/img/og-sushi-japa.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<link rel="icon" href="img/icone.png">
+<link rel="icon" href="img/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="img/logo.webp" as="image" type="image/webp">
 </head>
 <body>
 
@@ -16,7 +31,7 @@
   <a class="logo" href="#inicio" aria-label="Sushi Japa — início"><span class="lg" role="img" aria-label="Logo Sushi Japa"></span>Sushi Japa</a>
   <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   <nav id="menu" aria-label="Principal"><ul>
-    <li><a href="#sobre">Sobre</a></li><li><a href="#cozinha">Cozinha</a></li><li><a href="#donos">Donos</a></li><li><a href="#galeria">Galeria</a></li><li><a href="#contato">Contato</a></li>
+    <li><a href="#sobre">Sobre</a></li><li><a href="#cozinha">Cozinha</a></li><li><a href="#cardapio">Cardápio</a></li><li><a href="#donos">Donos</a></li><li><a href="#galeria">Galeria</a></li><li><a href="#contato">Contato</a></li>
     <li><a class="btn solid" href="https://instadelivery.com.br/sushijapa" target="_blank" rel="noopener">Delivery</a></li>
   </ul></nav>
 </header>
@@ -29,12 +44,17 @@
     <span class="kanji in">ジャパ寿司</span>
     <h1 class="in" style="--d:1">Sushi fresco <em>no coração</em> de Irecê</h1>
     <p class="in" style="--d:2">Culinária japonesa preparada com cuidado, em um ambiente pensado para receber bem e demorar à mesa.</p>
+    <p class="hero-meta in" style="--d:2">Aberto todos os dias — almoço e jantar · Irecê, Bahia</p>
     <div class="actions in" style="--d:3"><a class="btn" href="#sobre">Conheça o restaurante</a><a class="btn solid" href="https://instadelivery.com.br/sushijapa" target="_blank" rel="noopener">Peça pelo delivery</a></div>
   </div>
 </section>
 
 <section class="wrap light about" id="sobre">
-  <div class="art rv"><div class="ph foto zoom" style="--s:cover;--p:50% 50%" role="img" aria-label="Prato de sushi do Sushi Japa"></div><span class="lg" role="img" aria-label="Logo"></span></div>
+  <div class="art rv">
+    <!-- Para trocar a foto do Sobre, substitua img/sobre-salmao.webp por outra imagem com o mesmo nome. -->
+    <img src="img/sobre-salmao.webp" alt="Prato de salmão do Sushi Japa" width="1200" height="800" loading="lazy" decoding="async">
+    <span class="lg" role="img" aria-label="Logo"></span>
+  </div>
   <div>
     <span class="kanji rv">私たちについて</span>
     <h2 class="rv" style="--i:1">Sushi com carinho</h2>
@@ -46,18 +66,41 @@
 
 <section class="wrap" id="cozinha">
   <div class="head"><div><span class="kanji">料理</span><h2>A cozinha do Sushi Japa</h2></div>
-    <div class="arrows" data-for="c1"><button aria-label="Anterior">←</button><button aria-label="Próximo">→</button></div></div>
-  <div class="car sq" id="c1">
-    <article class="card zoom rv" style="--i:0;--ar:1.0"><div class="ph fit"><img src="img/JAPASUSHI (1).jpg.jpeg" alt="Sushi variado" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div class="t"><h3>Sushis</h3><p>Arroz no ponto e cortes precisos.</p></div></article>
-    <article class="card zoom rv" style="--i:1;--ar:1.0"><div class="ph fit"><img src="img/JAPASUSHI (2).jpg.jpeg" alt="Combinado" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div class="t"><h3>Combinados</h3><p>Uma seleção para provar e dividir.</p></div></article>
-    <article class="card zoom rv" style="--i:2;--ar:1.0"><div class="ph fit"><img src="img/JAPASUSHI (3).jpg.jpeg" alt="Prato especial" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div class="t"><h3>Pratos especiais</h3><p>Para quem quer ir além do sushi.</p></div></article>
-    <article class="card zoom rv" style="--i:3;--ar:1.0"><div class="ph fit"><img src="img/JAPASUSHI (4).jpg.jpeg" alt="Sushi" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div class="t"><h3>Sushis da casa</h3><p>Com frescor e capricho.</p></div></article>
-    <article class="card zoom rv" style="--i:4;--ar:1.0"><div class="ph fit"><img src="img/JAPASUSHI (5).jpg.jpeg" alt="Combinado" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div class="t"><h3>Variedades</h3><p>Variedades para aproveitar.</p></div></article>
+    <div class="arrows" data-for="c1"><button type="button" aria-label="Anterior">←</button><button type="button" aria-label="Próximo">→</button></div></div>
+  <!--
+    Fotos da cozinha: cada card usa um arquivo diferente em img/.
+    Para trocar uma foto, salve a nova imagem com o MESMO nome do arquivo atual
+    (exemplo: img/cozinha-sashimi.webp). Outras fotos prontas estão em img/acervo/.
+  -->
+  <div class="car sq" id="c1" tabindex="0" aria-label="Pratos da cozinha">
+    <article class="card zoom rv" style="--i:0"><img src="img/cozinha-combinados.webp" alt="Combinado de sushi e sashimi" width="1200" height="800" loading="lazy" decoding="async"><div class="t"><h3>Combinados</h3><p>Sushi e sashimi para provar e dividir.</p></div></article>
+    <article class="card zoom rv" style="--i:1"><img src="img/cozinha-sashimi.webp" alt="Sashimi de salmão" width="1200" height="800" loading="lazy" decoding="async"><div class="t"><h3>Sashimi de salmão</h3><p>Fatias frescas, no ponto certo.</p></div></article>
+    <article class="card zoom rv" style="--i:2"><img src="img/cozinha-hot-roll.webp" alt="Hot roll do Sushi Japa" width="1200" height="800" loading="lazy" decoding="async"><div class="t"><h3>Hot roll</h3><p>Crocante por fora, cremoso por dentro.</p></div></article>
+    <article class="card zoom rv" style="--i:3"><img src="img/cozinha-guioza.webp" alt="Guioza dourada" width="1200" height="800" loading="lazy" decoding="async"><div class="t"><h3>Guioza</h3><p>Massa delicada e recheio bem temperado.</p></div></article>
+    <article class="card zoom rv" style="--i:4"><img src="img/cozinha-yakisoba.webp" alt="Yakisoba com camarão" width="1200" height="800" loading="lazy" decoding="async"><div class="t"><h3>Yakisoba</h3><p>Macarrão, legumes e camarão na chapa.</p></div></article>
+    <article class="card zoom rv" style="--i:5"><img src="img/cozinha-uramaki.webp" alt="Uramaki com cebolinha" width="1200" height="800" loading="lazy" decoding="async"><div class="t"><h3>Uramaki</h3><p>Arroz por fora e recheio caprichado.</p></div></article>
   </div>
 </section>
 
+<section class="wrap light destaques" id="cardapio">
+  <div class="head"><div><span class="kanji">おすすめ</span><h2>Destaques</h2></div></div>
+  <p class="destaques-intro rv">Alguns pratos da casa, para você conhecer a cozinha. O cardápio completo continua no delivery.</p>
+  <!--
+    Destaques: fotos de exemplo, sem preços.
+    Para trocar, substitua o arquivo em img/ pelo mesmo nome.
+  -->
+  <div class="destaques-grid">
+    <article class="destaque rv" style="--i:0"><img src="img/destaque-combinado.webp" alt="Combinado visto de cima" width="1200" height="800" loading="lazy" decoding="async"><div><h3>Combinado especial</h3><p>Uma seleção da casa para compartilhar.</p></div></article>
+    <article class="destaque rv" style="--i:1"><img src="img/destaque-temaki.webp" alt="Temaki de salmão" width="800" height="1200" loading="lazy" decoding="async"><div><h3>Temaki</h3><p>Enrolado na hora, com recheio generoso.</p></div></article>
+    <article class="destaque rv" style="--i:2"><img src="img/destaque-harumaki.webp" alt="Harumaki de camarão" width="1200" height="800" loading="lazy" decoding="async"><div><h3>Harumaki de camarão</h3><p>Crocante, com camarão e cream cheese.</p></div></article>
+    <article class="destaque rv" style="--i:3"><img src="img/destaque-sobremesa.webp" alt="Sobremesa com sorvete" width="1200" height="800" loading="lazy" decoding="async"><div><h3>Sobremesa</h3><p>Para fechar a refeição com calma.</p></div></article>
+  </div>
+  <a class="btn dark rv" href="https://instadelivery.com.br/sushijapa" target="_blank" rel="noopener">Ver cardápio completo</a>
+</section>
+
 <section class="donos" id="donos" aria-label="Os donos do Sushi Japa">
-<div class="bg" role="img" aria-label="Os donos do Sushi Japa" style="background-image:url('img/donos.jpg')"></div>
+  <!-- Para trocar a foto dos donos, substitua img/donos.webp. -->
+  <img class="bg" src="img/donos.webp" alt="Os donos do Sushi Japa" width="1600" height="1067" loading="lazy" decoding="async">
   <div class="donos-txt">
     <span class="kanji rv">おもてなし</span>
     <h2 class="rv" style="--i:1">Quem recebe você</h2>
@@ -68,13 +111,14 @@
 
 <section class="wrap" id="galeria">
   <div class="head"><div><span class="kanji">写真</span><h2>Galeria</h2></div></div>
+  <!-- Galeria: cada foto aparece só uma vez na página. Troque o arquivo mantendo o mesmo nome. -->
   <div class="gal-grid">
-    <div class="zoom" data-c="p"><div class="ph fit"><img src="img/JAPASUSHI (6).jpg.jpeg" alt="Sushi Japa" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
-    <div class="zoom" data-c="p"><div class="ph fit"><img src="img/JAPASUSHI (7).jpg.jpeg" alt="Sushi Japa" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
-    <div class="zoom" data-c="p"><div class="ph fit"><img src="img/JAPASUSHI (8).jpg.jpeg" alt="Sushi Japa" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
-    <div class="zoom" data-c="p"><div class="ph fit"><img src="img/JAPASUSHI (9).jpg.jpeg" alt="Sushi Japa" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
-    <div class="zoom" data-c="p"><div class="ph fit"><img src="img/JAPASUSHI (10).jpg.jpeg" alt="Sushi Japa" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
-    <div class="zoom" data-c="p"><div class="ph fit"><img src="img/JAPASUSHI (11).jpg.jpeg" alt="Sushi Japa" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+    <div class="zoom"><img src="img/galeria-tartare.webp" alt="Tartare de salmão" width="1000" height="667" loading="lazy" decoding="async"></div>
+    <div class="zoom"><img src="img/galeria-pastel.webp" alt="Pastelzinho do Sushi Japa" width="1000" height="1500" loading="lazy" decoding="async"></div>
+    <div class="zoom"><img src="img/galeria-chapa.webp" alt="Camarão na chapa com legumes" width="1000" height="667" loading="lazy" decoding="async"></div>
+    <div class="zoom"><img src="img/galeria-rolls.webp" alt="Sequência de rolls especiais" width="1000" height="667" loading="lazy" decoding="async"></div>
+    <div class="zoom"><img src="img/galeria-drink.webp" alt="Drink azul da casa" width="1000" height="1500" loading="lazy" decoding="async"></div>
+    <div class="zoom"><img src="img/galeria-frango.webp" alt="Frango empanado com molho" width="1000" height="667" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
@@ -84,7 +128,13 @@
     <h2 class="rv" style="--i:1">Venha nos visitar</h2>
     <p class="rv" style="--i:2">Fale com a gente pelo WhatsApp ou acompanhe as novidades no Instagram.</p>
     <ul class="list rv" style="--i:3">
-      <li><span>Localização</span><b>Irecê, Bahia</b></li>
+      <!--
+        TODO Kauan: quando tiver o endereço completo (rua, número e bairro)
+        e os horários exatos de almoço e jantar, substitua os textos abaixo.
+        Não invente esses dados. O link "Como chegar" já abre a busca do Sushi Japa no Google Maps.
+      -->
+      <li><span>Localização</span><b>Irecê, Bahia<br><a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Sushi+Japa+Irec%C3%AA+Bahia" target="_blank" rel="noopener">Como chegar</a></b></li>
+      <li><span>Horário</span><b>Aberto todos os dias — almoço e jantar</b></li>
       <li><span>WhatsApp</span><b><a href="https://wa.me/5574999597222" target="_blank" rel="noopener">(74) 99959-7222</a></b></li>
       <li><span>Instagram</span><b><a href="https://www.instagram.com/sushijapairece/" target="_blank" rel="noopener">@sushijapairece</a></b></li>
     </ul>
@@ -97,11 +147,13 @@
 <footer>
   <div class="f-top">
     <div><a class="logo" href="#inicio"><span class="lg" role="img" aria-label="Logo"></span>Sushi Japa</a><p>Sushi em Irecê, Bahia.</p></div>
-    <div><h4>Navegação</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#cozinha">Cozinha</a></li><li><a href="#donos">Donos</a></li><li><a href="#galeria">Galeria</a></li><li><a href="#contato">Contato</a></li></ul></div>
-    <div><h4>Fale conosco</h4><ul><li><a href="https://www.instagram.com/sushijapairece/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://wa.me/5574999597222" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://instadelivery.com.br/sushijapa" target="_blank" rel="noopener">Delivery</a></li></ul></div>
+    <div><h4>Navegação</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#cozinha">Cozinha</a></li><li><a href="#cardapio">Cardápio</a></li><li><a href="#donos">Donos</a></li><li><a href="#galeria">Galeria</a></li><li><a href="#contato">Contato</a></li></ul></div>
+    <div><h4>Fale conosco</h4><ul><li><a href="https://www.instagram.com/sushijapairece/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://wa.me/5574999597222" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://instadelivery.com.br/sushijapa" target="_blank" rel="noopener">Delivery</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Sushi+Japa+Irec%C3%AA+Bahia" target="_blank" rel="noopener">Como chegar</a></li></ul></div>
   </div>
   <div class="f-bot">© <span id="ano">2026</span> Sushi Japa. Todos os direitos reservados.</div>
 </footer>
+
+<a class="whats-flutuante" href="https://wa.me/5574999597222?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Sushi%20Japa%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Falar no WhatsApp do Sushi Japa">WhatsApp</a>
 
 <script src="js/main.js" defer></script>
 </body>
