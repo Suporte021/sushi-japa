@@ -6,6 +6,16 @@
   burger.onclick = () => toggle(burger.getAttribute('aria-expanded') !== 'true');
   $('a', nav).forEach(a => a.onclick = () => toggle(false));
   addEventListener('keydown', e => e.key === 'Escape' && toggle(false));
+  // fundo desfocado das fotos, usando o mesmo arquivo da imagem principal
+  $('.ph.fit').forEach(ph => {
+    const img = ph.querySelector('img');
+    if (!img || ph.querySelector('.ph-fill')) return;
+    const fill = img.cloneNode();
+    fill.alt = '';
+    fill.setAttribute('aria-hidden', 'true');
+    fill.classList.add('ph-fill');
+    ph.insertBefore(fill, img);
+  });
   // reveal
   const els = $('.rv');
   if (reduce || !('IntersectionObserver' in window)) els.forEach(e => e.classList.add('on'));
